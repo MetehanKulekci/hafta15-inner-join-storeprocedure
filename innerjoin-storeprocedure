@@ -1,0 +1,54 @@
+SELECT        alinan_sut.musteri_kodu, verilen_urun.urun_tutar, alinan_sut.sut_tutar
+FROM            alinan_sut INNER JOIN
+                         verilen_urun ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+
+
+
+SELECT        para.musteri_kodu, verilen_urun.urun_tutar, para.verilen_para
+FROM            para INNER JOIN
+                         verilen_urun ON para.musteri_kodu = verilen_urun.musteri_kodu
+
+
+
+SELECT        para.musteri_kodu, COUNT(verilen_urun.urun_tutar) AS toplam_tutar
+FROM            para INNER JOIN
+                         verilen_urun ON para.musteri_kodu = verilen_urun.musteri_kodu
+GROUP BY para.musteri_kodu
+
+
+
+SELECT        verilen_urun.musteri_kodu, SUM(verilen_urun.urun_tutar) , SUM(para.verilen_para) 
+FROM            para INNER JOIN
+                         verilen_urun ON para.musteri_kodu = verilen_urun.musteri_kodu
+GROUP BY verilen_urun.musteri_kodu
+ORDER BY sum(verilen_para) DESC
+
+
+
+create procedure hizala
+as
+begin
+SELECT        verilen_urun.musteri_kodu, SUM(verilen_urun.urun_tutar) AS Expr1, SUM(para.verilen_para) AS Expr2
+FROM            para INNER JOIN
+                         verilen_urun ON para.musteri_kodu = verilen_urun.musteri_kodu
+GROUP BY verilen_urun.musteri_kodu
+ORDER BY Expr2 DESC
+end
+
+exec hizala
+
+
+
+create procedure hizala2
+@musteri_kodu int
+as
+begin
+SELECT        verilen_urun.musteri_kodu, SUM(verilen_urun.urun_tutar) AS Expr1, SUM(para.verilen_para) AS Expr2
+FROM            para INNER JOIN
+                         verilen_urun ON para.musteri_kodu = verilen_urun.musteri_kodu
+						 where para.musteri_kodu=@musteri_kodu
+GROUP BY verilen_urun.musteri_kodu
+ORDER BY Expr2 DESC
+end
+
+exec hizala2 203
